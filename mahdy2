@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مهدي محمد | منظم المهام والمذاكرة الذكي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #e6f7ef 0%, #c8eedc 50%, #a3dfc3 100%);
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --primary: #059669;
+      --primary-dark: #047857;
+      --accent: #10b981;
+      --text-main: #064e3b;
+      --text-muted: #374151;
+      --border: rgba(5, 150, 105, 0.2);
+      --shadow: 0 12px 32px rgba(6, 78, 59, 0.12);
+    }
+
+    body.dark-theme {
+      --bg-gradient: linear-gradient(135deg, #022c22 0%, #064e3b 50%, #065f46 100%);
+      --card-bg: rgba(6, 78, 59, 0.75);
+      --primary: #10b981;
+      --primary-dark: #34d399;
+      --accent: #6ee7b7;
+      --text-main: #ecfdf5;
+      --text-muted: #a7f3d0;
+      --border: rgba(110, 231, 183, 0.25);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    /* الشريط العلوي */
+    header {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .brand h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-theme {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-sample {
+      background: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+    }
+
+    /* بطاقة التقدم */
+    .progress-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 16px;
+      background: rgba(5, 150, 105, 0.15);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 99px;
+      transition: width 0.4s ease;
+    }
+
+    /* نموذج إضافة مهمة */
+    .add-task-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    input, select {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.9);
+      color: #064e3b;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .btn-add {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 24px;
+    }
+
+    /* أزرار التصفية */
+    .filters {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-clear {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    /* قائمة المهام */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .task-item {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s ease;
+    }
+
+    .task-item.completed {
+      opacity: 0.65;
+    }
+
+    .task-item.completed .task-title {
+      text-decoration: line-through;
+    }
+
+    .task-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .task-checkbox {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: rgba(5, 150, 105, 0.15);
+      color: var(--primary-dark);
+      font-weight: 700;
+      margin-right: 8px;
+    }
+
+    body.dark-theme .badge {
+      color: #a7f3d0;
+    }
+
+    .btn-delete {
+      background: rgba(239, 68, 68, 0.15);
+      color: #dc2626;
+      padding: 6px 12px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 35px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- رأس الصفحة باسم مهدي محمد -->
+    <header>
+      <div class="brand">
+        <h1>مهدي محمد | منظم المذاكرة الذكي</h1>
+        <p>زاوية سلطان — نظّم دروسك وتابع إنجازك اليومي بكل سهولة</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-sample" onclick="addSampleTasks()">+ مهام تجريبية</button>
+        <button class="btn-theme" onclick="toggleTheme()">تبديل المظهر</button>
+      </div>
+    </header>
+
+    <!-- شريط التقدم -->
+    <div class="progress-card">
+      <div class="progress-header">
+        <span>نسبة الإنجاز الدراسي اليوم</span>
+        <span id="progressText">0% (0 من 0 مهام)</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </div>
+
+    <!-- إضافة مهمة جديدة -->
+    <div class="add-task-card">
+      <div class="form-grid">
+        <input type="text" id="taskInput" placeholder="اكتب اسم الدرس أو المهمة الدراسية...">
+        <select id="subjectInput">
+          <option value="البرمجة">البرمجة</option>
+          <option value="الهندسة والرياضيات">الهندسة والرياضيات</option>
+          <option value="الفيزياء">الفيزياء</option>
+          <option value="اللغة العربية">اللغة العربية</option>
+          <option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
+        </select>
+        <select id="priorityInput">
+          <option value="أولوية عالية">أولوية عالية</option>
+          <option value="متوسطة">متوسطة</option>
+          <option value="عادية">عادية</option>
+        </select>
+        <button class="btn-add" onclick="addTask()">إضافة</button>
+      </div>
+    </div>
+
+    <!-- التصفية -->
+    <div class="filters">
+      <div class="filter-group">
+        <button class="filter-btn active" onclick="setFilter('all', this)">الكل</button>
+        <button class="filter-btn" onclick="setFilter('pending', this)">المتبقية</button>
+        <button class="filter-btn" onclick="setFilter('completed', this)">المنجزة</button>
+      </div>
+      <button class="btn-clear" onclick="clearCompleted()">حذف المنجزة</button>
+    </div>
+
+    <!-- قائمة المهام -->
+    <div class="task-list" id="taskList"></div>
+
+    <footer>
+      تصميم وبرمجة: <strong>مهدي محمد</strong> — زاوية سلطان &copy; 2026
+    </footer>
+  </div>
+
+  <script>
+    let tasks = JSON.parse(localStorage.getItem('mahdi_tasks')) || [];
+    let currentFilter = 'all';
+
+    function saveTasks() {
+      localStorage.setItem('mahdi_tasks', JSON.stringify(tasks));
+      renderTasks();
+    }
+
+    function addTask() {
+      const input = document.getElementById('taskInput');
+      const subject = document.getElementById('subjectInput').value;
+      const priority = document.getElementById('priorityInput').value;
+      const title = input.value.trim();
+
+      if (!title) return;
+
+      tasks.unshift({
+        id: Date.now(),
+        title,
+        subject,
+        priority,
+        completed: false
+      });
+
+      input.value = '';
+      saveTasks();
+    }
+
+    function toggleTask(id) {
+      tasks = tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t);
+      saveTasks();
+    }
+
+    function deleteTask(id) {
+      tasks = tasks.filter(t => t.id !== id);
+      saveTasks();
+    }
+
+    function clearCompleted() {
+      tasks = tasks.filter(t => !t.completed);
+      saveTasks();
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTasks();
+    }
+
+    function addSampleTasks() {
+      const samples = [
+        { id: Date.now() + 1, title: 'مراجعة أساسيات JavaScript والدوال', subject: 'البرمجة', priority: 'أولوية عالية', completed: true },
+        { id: Date.now() + 2, title: 'حل تمارين الهندسة الفراغية', subject: 'الهندسة والرياضيات', priority: 'أولوية عالية', completed: false },
+        { id: Date.now() + 3, title: 'مراجعة درس الإيجاز في البلاغة', subject: 'اللغة العربية', priority: 'متوسطة', completed: false }
+      ];
+      tasks = [...samples, ...tasks];
+      saveTasks();
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark-theme');
+    }
+
+    function renderTasks() {
+      const list = document.getElementById('taskList');
+      list.innerHTML = '';
+
+      const filtered = tasks.filter(t => {
+        if (currentFilter === 'pending') return !t.completed;
+        if (currentFilter === 'completed') return t.completed;
+        return true;
+      });
+
+      filtered.forEach(task => {
+        const div = document.createElement('div');
+        div.className = `task-item ${task.completed ? 'completed' : ''}`;
+        div.innerHTML = `
+          <div class="task-info">
+            <input type="checkbox" class="task-checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTask(${task.id})">
+            <div>
+              <span class="task-title"><strong>${task.title}</strong></span>
+              <div style="margin-top: 5px;">
+                <span class="badge">${task.subject}</span>
+                <span class="badge">${task.priority}</span>
+              </div>
+            </div>
+          </div>
+          <button class="btn-delete" onclick="deleteTask(${task.id})">حذف</button>
+        `;
+        list.appendChild(div);
+      });
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = tasks.length;
+      const done = tasks.filter(t => t.completed).length;
+      const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+
+      document.getElementById('progressBar').style.width = percent + '%';
+      document.getElementById('progressText').textContent = `${percent}% (${done} من ${total} مهام)`;
+    }
+
+    document.getElementById('taskInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') addTask();
+    });
+
+    renderTasks();
+  </script>
+</body>
+</html>
